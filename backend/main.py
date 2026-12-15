@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 from typing import Annotated
 from schemas import TransactionRequest, PredictionResult
 from fastapi.middleware.cors import CORSMiddleware
+import os
 
 
 app = FastAPI(title="FraudLens API")
@@ -23,7 +24,7 @@ class Transaction(BaseModel):
     
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173"] + [o for o in os.environ.get("CORS_ORIGINS", "").split(",") if o],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
