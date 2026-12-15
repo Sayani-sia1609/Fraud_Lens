@@ -1,0 +1,68 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  color: #e8edf5;
+  background: #080d18;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #36d6bd;
+  color: #08111c;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #36d6bd;
+  box-shadow: 0 0 0 3px #36d6bd20;
+}
+
+.panel {
+  background: #111a2a;
+  border: 1px solid #263449;
+  border-radius: 16px;
+}
+
+.muted {
+  color: #8c9bb1;
+}
+
+.accent {
+  color: #36d6bd;
+}
+
+.primary-button {
+  background: #36d6bd;
+  color: #07151a;
+  transition: 0.2s ease;
+}
+
+.primary-button:hover {
+  background: #65e8d4;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
