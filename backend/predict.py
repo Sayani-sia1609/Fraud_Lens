@@ -1,9 +1,12 @@
 import joblib
 import numpy as np
+from pathlib import Path
 
-lr = joblib.load("backend/models/logistic_regression.pkl")
-dt = joblib.load("backend/models/decision_tree.pkl")
-scaler = joblib.load("backend/models/scaler.pkl")
+MODELS = Path(__file__).parent / "models"
+
+lr = joblib.load(MODELS / "logistic_regression.pkl")
+dt = joblib.load(MODELS / "decision_tree.pkl")
+scaler = joblib.load(MODELS / "scaler.pkl")
 #print(lr.n_features_in_)
 #print(dt.n_features_in_)
 #print(scaler.n_features_in_)
